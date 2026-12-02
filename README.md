@@ -10,11 +10,11 @@ Classic 是一套向经典 TeamSpeak 3 浅色桌面客户端致敬的社区皮�
 
 In a WebSpeak instance with the skin store, open **Skins → Skin store → Classic → Install**. Enable it or set the instance default under Instance skins. Visitors still approve surface replacement and requested capabilities.
 
-You can also download `classic.wskin` from this repository's `v4.1.11` tag and import it at `/admin/skins`. Requires WebSpeak 0.3.0 with the current public skin API.
+You can also download `classic.wskin` from this repository's `v4.1.14` tag and import it at `/admin/skins`. Requires WebSpeak 0.3.3 with the current public skin API.
 
-也可从本仓库的 `v4.1.11` 标签下载 `classic.wskin`，在 `/admin/skins` 导入。最低应用版本：WebSpeak 0.3.0。
+也可从本仓库的 `v4.1.14` 标签下载 `classic.wskin`，在 `/admin/skins` 导入。最低应用版本：WebSpeak 0.3.3。
 
-## v4.1.11
+## v4.1.14
 
 - Classic window chrome, compact toolbar, full-height channel tree, server information pane and server log with chat.
 - Speaking members highlight the icon in front of the name; muted members keep the muted icon.

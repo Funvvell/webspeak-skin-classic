@@ -31,6 +31,12 @@
                 },
                 "children": [
                   {
+                    "widget": "home.social-links",
+                    "part": "ts-tool-admin",
+                    "className": "ts-tool-admin",
+                    "options": { "communityLinks": false }
+                  },
+                  {
                     "tag": "span",
                     "className": "ts-toolbar-brand",
                     "children": [
@@ -58,6 +64,12 @@
                     "attributes": {
                       "aria-hidden": "true"
                     }
+                  },
+                  {
+                    "tag": "span",
+                    "part": "ts-recovery-slot",
+                    "className": "ts-recovery-slot",
+                    "attributes": { "aria-hidden": "true" }
                   },
                   {
                     "widget": "app.language-switcher",
@@ -445,6 +457,18 @@
                     "tag": "div",
                     "className": "ts-toolgroup ts-toolgroup-end",
                     "children": [
+                      {
+                        "tag": "span",
+                        "part": "ts-recovery-slot",
+                        "className": "ts-recovery-slot",
+                        "attributes": { "aria-hidden": "true" }
+                      },
+                      {
+                        "widget": "home.social-links",
+                        "part": "ts-tool-admin",
+                        "className": "ts-tool-admin",
+                        "options": { "communityLinks": false }
+                      },
                       {
                         "widget": "app.language-switcher",
                         "part": "ts-language",

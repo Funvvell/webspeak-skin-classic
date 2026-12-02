@@ -38,6 +38,51 @@
   --skin-watermark: #bfd3ea;
   --skin-font: Tahoma, "Segoe UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --skin-mono: Consolas, "Courier New", ui-monospace, monospace;
+  --skin-recovery-accent: #4a7ab8;
+  --skin-recovery-background: #f6f6f6;
+  --skin-recovery-foreground: #1a1a1a;
+  /* #808080 keeps >=3:1 against the #f6f6f6 capsule background; #8f8f8f sat
+     just under the host's contrast floor and would fall back to the greenish
+     host default border instead of the Classic grey one. */
+  --skin-recovery-border: #808080;
+  --skin-recovery-radius: 2px;
+  --skin-recovery-font: Tahoma, "Segoe UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --skin-recovery-size: small;
+  /* 4.1.12: official Classic toolbar tokens for the host-owned recovery
+     buttons (mode: "toolbar", appearance: "icon"), aligned to the existing
+     microphone button. Every --skin-recovery-toolbar-* token is paired with an
+     equal --skin-host-toolbar-* fallback. `surface` is the opaque colour used
+     only for the contrast check; the Classic top bar is a #fcfcfc→#e9e9e9
+     gradient, so it is a near-flat #f3f3f3 rather than the example's #f4f7fb.
+     These tokens never shrink or repaint the full-text capsule fallback. */
+  --skin-recovery-toolbar-background: transparent;
+  --skin-host-toolbar-background: transparent;
+  --skin-recovery-toolbar-foreground: #1a1a1a;
+  --skin-host-toolbar-foreground: #1a1a1a;
+  --skin-recovery-toolbar-border: transparent;
+  --skin-host-toolbar-border: transparent;
+  --skin-recovery-toolbar-hover-background: #eaf2fd;
+  --skin-host-toolbar-hover-background: #eaf2fd;
+  --skin-recovery-toolbar-hover-border: #b8cfe8;
+  --skin-host-toolbar-hover-border: #b8cfe8;
+  --skin-recovery-toolbar-radius: 2px;
+  --skin-host-toolbar-radius: 2px;
+  --skin-recovery-toolbar-font: Tahoma, "Segoe UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --skin-host-toolbar-font: Tahoma, "Segoe UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --skin-recovery-toolbar-font-size: 11px;
+  --skin-host-toolbar-font-size: 11px;
+  --skin-recovery-toolbar-padding: 0 4px;
+  --skin-host-toolbar-padding: 0 4px;
+  --skin-recovery-toolbar-height: 22px;
+  --skin-host-toolbar-height: 22px;
+  --skin-recovery-toolbar-gap: 1px;
+  --skin-host-toolbar-gap: 1px;
+  --skin-recovery-toolbar-icon-size: 16px;
+  --skin-host-toolbar-icon-size: 16px;
+  --skin-recovery-toolbar-shadow: none;
+  --skin-host-toolbar-shadow: none;
+  --skin-recovery-toolbar-surface: #f3f3f3;
+  --skin-host-toolbar-surface: #f3f3f3;
 }
 
 /* ---------- Base ---------- */
@@ -80,17 +125,23 @@
 
 :root .ts-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
+  row-gap: 2px;
   flex: none;
-  height: 30px;
-  padding: 0 6px;
+  /* 4.1.12: the recovery entry is now two host-owned 22px toolbar icons, so the
+     Classic top bar returns to its compact ~30px height instead of being
+     raised to fit a 44px capsule. flex-wrap stays on for narrow screens. */
+  height: auto;
+  min-height: 30px;
+  padding: 2px 6px;
   background: linear-gradient(180deg, #fcfcfc, #e9e9e9);
   border-bottom: 1px solid #bdbdbd;
 }
 
-:root .ts-toolgroup { display: flex; align-items: center; gap: 1px; min-width: 0; }
-:root .ts-toolgroup-end { margin-left: auto; }
+:root .ts-toolgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 1px; row-gap: 2px; min-width: 0; }
+:root .ts-toolgroup-end { margin-left: auto; justify-content: flex-end; }
 :root .ts-toolbar-spacer { flex: 1 1 auto; min-width: 4px; }
 
 :root .ts-tool-sep {
@@ -326,6 +377,113 @@
 :root .ts-tool-audio .mobile-voice-toggle > span { display: none; }
 :root .ts-tool-audio .mobile-voice-toggle.muted { color: var(--skin-red); }
 
+/* 4.1.12: non-interactive span reserving the geometry of the host-owned
+   toolbar recovery buttons (使用内置皮肤 / 应用库), declared with
+   mode: "toolbar" + appearance: "icon" and anchored per page.
+
+   This is a geometry guard, not a measured fit. appearance: "icon" makes the
+   host lay out two 24px buttons (width max(24px, icon-size + 8px)) with a 1px
+   gap and zero padding, so the slot reserves 24 + 1 + 24 plus a little slack
+   and stays 22px tall to share the microphone button's row. The host button
+   surface is transparent, so nothing is painted here. Narrow widths may still
+   wrap the whole bar, but the slot never claims a full row. */
+:root .ts-toolbar .ts-recovery-slot,
+:root .ts-toolbar [data-ws-part="skin.voice.ts3-voice-console.part-ts-recovery-slot"],
+:root .ts-toolbar [data-ws-part="skin.home.ts3-home-console.part-ts-recovery-slot"] {
+  display: inline-block;
+  flex: none;
+  width: 56px;
+  max-width: 100%;
+  height: 22px;
+  min-height: 22px;
+  margin: 0 2px 0 0;
+  /* The host paints recovery in a top-layer over this geometry-only
+     anchor, so the empty slot must not intercept clicks. Any interactive
+     descendant (if the host ever mounts one inside the slot) must still
+     receive pointer events — they do not inherit this none unless left
+     unset. */
+  pointer-events: none;
+}
+:root .ts-toolbar .ts-recovery-slot :is(a, button),
+:root .ts-toolbar [data-ws-part="skin.voice.ts3-voice-console.part-ts-recovery-slot"] :is(a, button),
+:root .ts-toolbar [data-ws-part="skin.home.ts3-home-console.part-ts-recovery-slot"] :is(a, button) {
+  pointer-events: auto;
+}
+
+/* 4.1.14: official admin console entry via host home.social-links
+   (communityLinks: false). The host widget is wrapped by the skin runtime:
+
+     div.ws-plugin-host-widget.ts-tool-admin
+       > nav[data-ws-part="home.social-links"]
+         > a[href="/admin"]   (title/aria-label = host adminConsole)
+
+   `.ts-tool-admin > a` does not match that tree (the direct child is the
+   nav). Style the real <a href="/admin">, keep it pointer-events: auto,
+   and print the host label so the control is unmistakable. On the home
+   toolbar the widget is the first control (top-left). The "连接控制台"
+   brand remains a non-link page title beside it, not a fake /admin button.
+   Voice keeps the widget in the trailing cluster, with the same labeled
+   hit target. */
+:root .ts-toolbar .ts-tool-admin,
+:root .ts-toolbar [data-ws-part="home.social-links"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+:root .ts-toolbar .ts-tool-admin a[href="/admin"],
+:root .ts-toolbar [data-ws-part="home.social-links"] a[href="/admin"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-width: 24px;
+  width: auto;
+  height: 22px;
+  min-height: 22px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: #1a1a1a;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+:root .ts-toolbar .ts-tool-admin a[href="/admin"]::after,
+:root .ts-toolbar [data-ws-part="home.social-links"] a[href="/admin"]::after {
+  content: attr(aria-label);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+:root .ts-toolbar .ts-tool-admin a[href="/admin"]:hover,
+:root .ts-toolbar [data-ws-part="home.social-links"] a[href="/admin"]:hover,
+:root .ts-toolbar .ts-tool-admin a[href="/admin"]:focus-visible,
+:root .ts-toolbar [data-ws-part="home.social-links"] a[href="/admin"]:focus-visible {
+  background: var(--skin-blue-hover);
+  border-color: #b8cfe8;
+}
+:root .ts-toolbar .ts-tool-admin svg,
+:root .ts-toolbar [data-ws-part="home.social-links"] svg {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
 /* Language / skin switchers */
 :root [data-ws-part="language.trigger"],
 :root [data-ws-part="skin.trigger"] {
@@ -359,7 +517,7 @@
 
 :root .ts-workspace {
   display: grid;
-  grid-template-columns: 224px minmax(0, 1fr);
+  grid-template-columns: 248px minmax(0, 1fr);
   flex: 1;
   min-height: 0;
   background: #ffffff;
@@ -426,9 +584,10 @@
   box-sizing: border-box;
   border: 1px solid #4c6f9c;
   border-radius: 2px;
+  background-origin: padding-box;
   background:
-    linear-gradient(#4c6f9c, #4c6f9c) 3px 4px / 8px 1px no-repeat,
-    linear-gradient(#4c6f9c, #4c6f9c) 3px 9px / 8px 1px no-repeat,
+    linear-gradient(#4c6f9c, #4c6f9c) 2px 3px / 8px 1px no-repeat,
+    linear-gradient(#4c6f9c, #4c6f9c) 2px 8px / 8px 1px no-repeat,
     linear-gradient(180deg, #e3eefb, #9fbde3);
 }
 :root .ts-server-header .ws-voice-server-name {
@@ -568,7 +727,7 @@
   font-size: 9px;
   font-weight: 700;
 }
-:root .ts-toolbar [data-ws-part="voice.server-switcher.icon"] img { width: 100%; height: 100%; object-fit: cover; }
+:root .ts-toolbar [data-ws-part="voice.server-switcher.icon"] img { width: 100%; height: 100%; object-fit: contain; background: #eef3f8; }
 :root .ts-toolbar [data-ws-part="voice.server-switcher.label"] { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :root .ts-toolbar [data-ws-part="voice.server-switcher.current"] { flex: none; width: 12px; height: 12px; color: var(--skin-blue-deep); }
 :root .ts-toolbar [data-ws-part="voice.server-switcher.item"]:hover:not(:disabled) [data-ws-part="voice.server-switcher.current"] { color: #ffffff; }
@@ -576,14 +735,14 @@
 
 /* ---------- Channel tree (members live only here) ---------- */
 
-:root .ts-channel-tree { display: flex; flex: 1; min-height: 0; overflow: auto; }
+:root .ts-channel-tree { display: flex; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; }
 :root [data-ws-part="voice.channel-tree.list"] {
   flex: 1;
   min-width: 0;
   /* Bottom clearance so the editor-mode recovery pill never hides tree rows. */
   padding: 3px 0 48px;
   background: #ffffff;
-  font-size: 12px;
+  font-size: 14px;
 }
 :root .ts-channel-tree ul { margin: 0; padding: 0; list-style: none; }
 :root [data-ws-part="voice.channel-tree.node"] { display: block; }
@@ -591,13 +750,13 @@
 :root [data-ws-part="voice.channel-tree.line"] {
   display: flex;
   align-items: center;
-  min-height: 19px;
+  min-height: 25px;
   padding-right: 4px;
-  padding-left: calc(var(--channel-depth, 0) * 13px);
+  padding-left: calc(var(--channel-depth, 0) * 15px);
 }
 /* Leaf channels have no expander; pad them so icons align with sibling rows. */
 :root [data-ws-part="voice.channel-tree.line"]:not(:has(> [data-ws-part="voice.channel-tree.expander"])) {
-  padding-left: calc(var(--channel-depth, 0) * 13px + 14px);
+  padding-left: calc(var(--channel-depth, 0) * 15px + 18px);
 }
 
 :root [data-ws-part="voice.channel-tree.expander"] {
@@ -605,8 +764,8 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 14px;
-  height: 18px;
+  width: 18px;
+  height: 24px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -618,15 +777,15 @@
   content: "";
   width: 0;
   height: 0;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-left: 5px solid #7a7a7a;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid #7a7a7a;
 }
 :root [data-ws-part="voice.channel-tree.expander"][aria-expanded="true"]::before {
-  border-top: 5px solid #7a7a7a;
-  border-right: 4px solid transparent;
+  border-top: 6px solid #7a7a7a;
+  border-right: 5px solid transparent;
   border-bottom: 0;
-  border-left: 4px solid transparent;
+  border-left: 5px solid transparent;
 }
 
 :root [data-ws-part="voice.channel-tree.row"] {
@@ -636,14 +795,14 @@
   gap: 4px;
   flex: 1;
   min-width: 0;
-  height: 18px;
+  height: 24px;
   padding: 0 4px;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: #1a1a1a;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   text-align: left;
   cursor: default;
 }
@@ -656,20 +815,20 @@
 :root [data-ws-part="voice.channel-tree.icon"][data-password-protected="true"] {
   display: inline-flex;
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   color: var(--skin-amber);
 }
 :root [data-ws-part="voice.channel-tree.row"]:not([data-spacer]):not([data-password-protected])::before {
   content: "";
   flex: none;
-  width: 16px;
-  height: 14px;
+  width: 18px;
+  height: 16px;
   background:
-    linear-gradient(#7d9cc0, #7d9cc0) 3px 4px / 8px 1px no-repeat,
-    linear-gradient(#7d9cc0, #7d9cc0) 3px 7px / 6px 1px no-repeat,
+    linear-gradient(#7d9cc0, #7d9cc0) 5px 4px / 8px 1px no-repeat,
+    linear-gradient(#7d9cc0, #7d9cc0) 5px 7px / 8px 1px no-repeat,
     linear-gradient(180deg, #e3eefb, #bcd3ee);
-  clip-path: polygon(0 0, 100% 0, 100% 72%, 40% 72%, 22% 100%, 22% 72%, 0 72%);
+  clip-path: polygon(0 0, 100% 0, 100% 75%, 40% 75%, 22% 100%, 22% 75%, 0 75%);
 }
 
 :root [data-ws-part="voice.channel-tree.name"] {
@@ -678,7 +837,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-:root [data-ws-part="voice.channel-tree.count"] { margin-left: auto; color: #7a7a7a; font-size: 10px; }
+:root [data-ws-part="voice.channel-tree.count"] { flex: none; margin-left: auto; color: #7a7a7a; font-size: 11px; }
 :root [data-ws-part="voice.channel-tree.join-hint"] { display: none; }
 
 :root [data-ws-part="voice.channel-tree.node"][data-current="true"] > [data-ws-part="voice.channel-tree.line"] [data-ws-part="voice.channel-tree.name"] {
@@ -696,8 +855,8 @@
 :root [data-ws-part="voice.channel-tree.node"][data-selected="true"] > [data-ws-part="voice.channel-tree.line"] [data-ws-part="voice.channel-tree.row"]:hover { background: var(--skin-selected); }
 :root [data-ws-part="voice.channel-tree.node"][data-selected="true"] > [data-ws-part="voice.channel-tree.line"] [data-ws-part="voice.channel-tree.row"]:not([data-spacer]):not([data-password-protected])::before {
   background:
-    linear-gradient(#ffffff, #ffffff) 3px 4px / 8px 1px no-repeat,
-    linear-gradient(#ffffff, #ffffff) 3px 7px / 6px 1px no-repeat,
+    linear-gradient(#ffffff, #ffffff) 5px 4px / 8px 1px no-repeat,
+    linear-gradient(#ffffff, #ffffff) 5px 7px / 8px 1px no-repeat,
     linear-gradient(180deg, #cfe0f5, #9db8d8);
 }
 :root [data-ws-part="voice.channel-tree.node"][data-selected="true"] > [data-ws-part="voice.channel-tree.line"] [data-ws-part="voice.channel-tree.icon"][data-password-protected="true"] { color: #ffe9a8; }
@@ -711,28 +870,28 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 17px;
-  padding: 0 4px 0 calc(var(--channel-depth, 0) * 13px + 22px);
+  min-height: 23px;
+  padding: 0 4px 0 calc(var(--channel-depth, 0) * 15px + 26px);
   color: #1a1a1a;
-  font-size: 11px;
+  font-size: 13px;
 }
 :root [data-ws-part="voice.channel-tree.member"][data-dragging="true"] { opacity: .5; }
 /* The default layout sets no --channel-depth (and no data-self), so indent the
    member rows by the host's aria-level (channel depth + 2) instead; the
    --channel-depth padding above stays as the fallback. */
-:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="2"] { padding-left: 22px; }
-:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="3"] { padding-left: 35px; }
-:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="4"] { padding-left: 48px; }
-:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="5"] { padding-left: 61px; }
-:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="6"] { padding-left: 74px; }
-:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="7"] { padding-left: 87px; }
+:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="2"] { padding-left: 26px; }
+:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="3"] { padding-left: 41px; }
+:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="4"] { padding-left: 56px; }
+:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="5"] { padding-left: 71px; }
+:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="6"] { padding-left: 86px; }
+:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][aria-level="7"] { padding-left: 101px; }
 
 :root [data-ws-part="voice.channel-tree.avatar"] {
   position: relative;
   display: inline-block;
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 17px;
+  height: 17px;
   overflow: visible;
   background: transparent !important;
   background-image: none !important;
@@ -743,10 +902,10 @@
 :root [data-ws-part="voice.channel-tree.avatar"]::before {
   content: "";
   position: absolute;
-  left: 4px;
+  left: 5px;
   top: 1px;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--skin-member);
   transition: background-color .08s linear;
@@ -755,10 +914,10 @@
   content: "";
   position: absolute;
   left: 1px;
-  top: 8px;
-  width: 12px;
-  height: 6px;
-  border-radius: 6px 6px 2px 2px;
+  top: 9px;
+  width: 15px;
+  height: 7px;
+  border-radius: 7px 7px 2px 2px;
   background: var(--skin-member);
   transition: background-color .08s linear;
 }
@@ -820,7 +979,7 @@
 
 :root .ts-right {
   display: grid;
-  grid-template-rows: minmax(0, max-content) minmax(0, max-content) minmax(160px, 1fr);
+  grid-template-rows: minmax(0, max-content) auto minmax(160px, 1fr);
   min-width: 0;
   min-height: 0;
   background: #ffffff;
@@ -909,9 +1068,23 @@
 :root .ts-screen-share [data-ws-part="voice.screen-player.video"] { max-width: 100%; max-height: 220px; object-fit: contain; background: #000000; }
 
 /* Server banner (host hides it when there is no welcome data). */
-:root .ts-server-banner { min-width: 0; }
+/* 4.1.12: show the whole server banner image (no crop). The host still
+   omits the widget when there is no welcome/banner data.
+   4.1.13: letterbox background is white (was #eef3f8). */
+:root .ts-server-banner { min-width: 0; overflow: visible; }
 :root .ts-server-banner:empty { display: none; }
-:root [data-ws-part="voice.server-banner.image"] { border-radius: 0; }
+:root [data-ws-part="voice.server-banner.image"],
+:root .ts-server-banner .ws-voice-server-banner-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: min(360px, 40vh);
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
+  border-radius: 0;
+}
 :root [data-ws-part="voice.server-banner.welcome"] {
   padding: 6px 10px;
   border-bottom: 1px solid #dcdcdc;
@@ -1723,7 +1896,7 @@
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 1100px) {
-  :root .ts-workspace { grid-template-columns: 200px minmax(0, 1fr); }
+  :root .ts-workspace { grid-template-columns: 220px minmax(0, 1fr); }
   :root .ts-info-facts { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
   :root .ts-watermark { font-size: 16px; }
 }
@@ -1731,6 +1904,16 @@
 @media (max-width: 900px) {
   :root .ts-home-body { grid-template-columns: minmax(0, 1fr); width: calc(100% - 20px); align-content: start; padding: 14px 0; }
   :root .ts-toolbar-note { display: none; }
+  /* 4.1.14: finger-sized official /admin target on phones and narrow widths.
+     The host label on <a href="/admin"> stays visible; only the non-link
+     page-title note is hidden here. */
+  :root .ts-toolbar .ts-tool-admin a[href="/admin"],
+  :root .ts-toolbar [data-ws-part="home.social-links"] a[href="/admin"] {
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 10px;
+  }
 }
 
 /* Narrow screens (<=740px): a single-column vertical flow. The page itself
@@ -1793,6 +1976,9 @@
     border-bottom-left-radius: 14px;
     border-bottom-right-radius: 14px;
   }
+  /* 4.1.12: keep the compact Classic bar on phones too; the two 22px icon
+     buttons stay in normal toolbar flow, so no recovery slot needs its own
+     row (the bar may still wrap its ordinary groups). */
   :root .ts-toolbar { flex-wrap: wrap; row-gap: 2px; height: auto; min-height: 30px; }
   /* The host gives the screen-share widget wrapper a 44px min-height; inside a
      wrapping (auto-height) toolbar that would stretch the bar. The visible
