@@ -182,6 +182,15 @@
                                     "widget": "home.connection-form",
                                     "part": "ts-connection-form",
                                     "className": "ts-connection-form"
+                                  },
+                                  {
+                                    "widget": "home.identity-provider",
+                                    "part": "ts-home-identity-provider",
+                                    "className": "ts-home-identity-provider",
+                                    "options": {
+                                      "identityProviderId": "myts",
+                                      "identityProviderLabel": "myts"
+                                    }
                                   }
                                 ]
                               },
@@ -194,6 +203,11 @@
                                 "widget": "home.server-announcement",
                                 "part": "ts-home-announcement",
                                 "className": "ts-home-announcement"
+                              },
+                              {
+                                "widget": "home.visitor-count",
+                                "part": "ts-home-visitors",
+                                "className": "ts-home-visitors"
                               },
                               {
                                 "tag": "p",

@@ -1885,6 +1885,73 @@
 /* The same error text is already in the card; avoid printing it twice. */
 :root .ts-window-body:has(.ts-home-reconnect [data-ws-state="failed"]) .ts-home-connection { display: none; }
 
+/* ---------- 4.1.15: official home widgets (host-owned) ----------
+   home.identity-provider sits inside the SERVER CONNECTION group box right
+   after the host join form. The host button carries the real click handler
+   (requestIdentityProviderLogin) and its aria-label is the localized
+   "Sign in with myts" text; the inner label span only repeats the provider
+   id and is aria-hidden, so print the host aria-label instead (same approach
+   as the 4.1.14 admin link). Plain Classic button, no ribbon, no clip. */
+:root .ts-home-identity-provider { display: block; min-width: 0; margin-top: 6px; }
+:root .ts-home-identity-provider [data-ws-part="home.identity-provider.button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: auto;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 10px;
+  border: 1px solid #9a9a9a;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #fdfdfd, #e6e6e6);
+  color: #222222;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+:root .ts-home-identity-provider [data-ws-part="home.identity-provider.button"]:hover:not(:disabled) { background: linear-gradient(180deg, #fbfdff, #dfeaf7); border-color: #7aa3d4; }
+:root .ts-home-identity-provider [data-ws-part="home.identity-provider.button"]:disabled { color: #8a8a8a; cursor: default; }
+:root .ts-home-identity-provider [data-ws-part="home.identity-provider.label"] { display: none; }
+:root .ts-home-identity-provider [data-ws-part="home.identity-provider.button"]::after {
+  content: attr(aria-label);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* home.visitor-count: a compact Classic status line under the announcement.
+   The host omits the widget when it has no visitor number; collapse the empty
+   wrapper too. Only the decorative aria-hidden orbit/spark are hidden — the
+   label, total and icon stay visible on the light window. */
+:root .ts-home-visitors { display: block; min-width: 0; margin-top: 8px; }
+:root .ts-home-visitors:empty { display: none; }
+:root .ts-home-visitors [data-ws-part="home.visitors"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 3px 7px;
+  border: 1px solid #dcdcdc;
+  border-radius: 0;
+  background: #f8f8f8;
+  box-shadow: none;
+  animation: none;
+  color: #333333;
+  font-size: 11px;
+  line-height: 1.5;
+}
+:root .ts-home-visitors [data-ws-part="home.visitors.orbit"],
+:root .ts-home-visitors [data-ws-part="home.visitors.spark"] { display: none; }
+:root .ts-home-visitors [data-ws-part="home.visitors.icon"] { display: inline-flex; align-items: center; flex: none; color: var(--skin-icon); }
+:root .ts-home-visitors [data-ws-part="home.visitors.icon"] svg { width: 13px; height: 13px; }
+:root .ts-home-visitors [data-ws-part="home.visitors.label"] { color: #333333; font-size: 11px; }
+:root .ts-home-visitors [data-ws-part="home.visitors.divider"] { flex: none; width: 1px; height: 11px; background: #c4c4c4; }
+:root .ts-home-visitors [data-ws-part="home.visitors.total"] { color: #555555; font-size: 11px; }
+
 /* 4.1.8: desktop — keep WebSpeak's audio settings dialog clear of the host recovery pills (bottom-left, ~84px band). */
 @media (min-width: 741px) {
   :root [data-ws-part="voice.audio-settings"] {
@@ -1913,6 +1980,14 @@
     min-height: 44px;
     height: 44px;
     padding: 0 10px;
+  }
+  /* 4.1.15: finger-sized official sign-in button; width follows the host
+     label so the group-box form is not stretched by a huge square. */
+  :root .ts-home-identity-provider [data-ws-part="home.identity-provider.button"] {
+    width: auto;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 12px;
   }
 }
 

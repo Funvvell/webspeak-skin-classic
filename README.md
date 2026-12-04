@@ -10,9 +10,17 @@ Classic 是一套向经典 TeamSpeak 3 浅色桌面客户端致敬的社区皮�
 
 In a WebSpeak instance with the skin store, open **Skins → Skin store → Classic → Install**. Enable it or set the instance default under Instance skins. Visitors still approve surface replacement and requested capabilities.
 
-You can also download `classic.wskin` from this repository's `v4.1.15` tag and import it at `/admin/skins`. Requires WebSpeak 0.3.3 with the current public skin API.
+You can also download `classic.wskin` from this repository's `v4.1.16` tag and import it at `/admin/skins`. Requires WebSpeak 0.3.3 with the current public skin API.
 
-也可从本仓库的 `v4.1.15` 标签下载 `classic.wskin`，在 `/admin/skins` 导入。最低应用版本：WebSpeak 0.3.3。
+也可从本仓库的 `v4.1.16` 标签下载 `classic.wskin`，在 `/admin/skins` 导入。最低应用版本：WebSpeak 0.3.3。
+
+## v4.1.16
+
+- Built on the live Classic 4.1.15, keeping both official home widgets: the visitor count and the "Sign in with myts" entry (`home.identity-provider`). Adds the member right-click menu from the other 4.1.15 build, restyled as a classic TS3 popup: nickname header, per-member volume slider, action rows, move-to-channel submenu, phone bottom sheet and member-row hover.
+- CSS only for the member menu: no new layout widgets, permissions or actions; the host recovery entry stays visible.
+
+- 以现网 Classic 4.1.15 为底，保留两个官方首页控件：访客统计，以及「Sign in with myts」登录入口（`home.identity-provider`）。并入另一版 4.1.15 中按经典 TS3 弹窗重绘的成员右键菜单：昵称标题、成员音量滑杆、操作行、“移动到频道”子菜单、手机底部抽屉和成员行 hover 高亮。
+- 成员菜单仅为 CSS 样式：未新增布局控件、权限或动作；宿主恢复入口保持可见。
 
 ## v4.1.15
 
