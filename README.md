@@ -10,9 +10,17 @@ Classic 是一套向经典 TeamSpeak 3 浅色桌面客户端致敬的社区皮�
 
 In a WebSpeak instance with the skin store, open **Skins → Skin store → Classic → Install**. Enable it or set the instance default under Instance skins. Visitors still approve surface replacement and requested capabilities.
 
-You can also download `classic.wskin` from this repository's `v4.1.14` tag and import it at `/admin/skins`. Requires WebSpeak 0.3.3 with the current public skin API.
+You can also download `classic.wskin` from this repository's `v4.1.15` tag and import it at `/admin/skins`. Requires WebSpeak 0.3.3 with the current public skin API.
 
-也可从本仓库的 `v4.1.14` 标签下载 `classic.wskin`，在 `/admin/skins` 导入。最低应用版本：WebSpeak 0.3.3。
+也可从本仓库的 `v4.1.15` 标签下载 `classic.wskin`，在 `/admin/skins` 导入。最低应用版本：WebSpeak 0.3.3。
+
+## v4.1.15
+
+- Right-clicking a member in the channel tree opens WebSpeak's member action card, restyled as a classic TS3 popup: nickname header, per-member volume slider, private message, poke, whisper target, copy nickname and the move-to-channel submenu.
+- Phone layout keeps the host's bottom sheet, with classic square corners, finger-sized rows and a scrollable channel list.
+
+- 右键频道树成员弹出 WebSpeak 成员操作卡片，并按经典 TS3 弹窗重绘：昵称标题、成员音量滑杆、私聊、Poke、悄悄话目标、复制昵称以及“移动到频道”子菜单。
+- 手机端保留宿主底部抽屉形态，改为直角、手指尺寸行高与可滚动的频道列表。
 
 ## v4.1.14
 

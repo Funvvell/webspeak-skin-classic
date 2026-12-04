@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "community.ts3-classic-console",
   "name": "Classic",
-  "version": "4.1.14",
+  "version": "4.1.15",
   "author": "WebSpeak Community",
   "license": "CC-BY-4.0",
   "description": "A community visual homage to the classic TeamSpeak 3 light desktop client for both the connection page and the voice workspace: a classic group-box connect window, a compact icon toolbar, a full-height server tree with members, a SERVER INFORMATION facts pane and a bottom SERVER LOG with chat.",
   "minAppVersion": "0.3.3",
   "package": {
-    "ref": "v4.1.14",
+    "ref": "v4.1.15",
     "path": "classic.wskin",
-    "sha256": "b2399699e8fa7ed13734137fe12444c8b379d4ba204c218c26a614c4f48a5660"
+    "sha256": "8df320ffe5e06a42592aab7d3dd32ff10339328d977efc4aa10d8d2af0e2e461"
   }
 }

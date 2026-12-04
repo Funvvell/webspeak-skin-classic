@@ -2004,6 +2004,249 @@
   :root .ts-home-body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 }
 
+/* ---------- 4.1.15: member action card (right-click a member) ----------
+   The per-member volume action, private message, poke, whisper target, copy
+   and "move to channel" all live in WebSpeak's own member menu. A skin cannot
+   call those actions itself (the public skin API only exposes the local
+   user's audio actions), so the only supported route is the host menu with
+   `voice.channel-tree.options.memberActions`. This block restyles that
+   host-rendered card through the public part hooks; placement, values and
+   actions stay with the host. */
+:root [data-ws-part="voice.context-menu"] {
+  min-width: 200px;
+  gap: 0;
+  padding: 0;
+  border: 1px solid #808080 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: 2px 2px 4px #00000033 !important;
+  color: #1a1a1a;
+  font-family: var(--skin-font);
+  font-size: 11px;
+  z-index: 70 !important;
+}
+:root [data-ws-part="voice.context-menu"] [data-ws-part="voice.context-menu.header"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 22px;
+  padding: 3px 5px 3px 8px;
+  border-bottom: 1px solid #c0c0c0;
+  background: linear-gradient(180deg, #f6f6f6, #e4e4e4);
+}
+:root [data-ws-part="voice.context-menu.header"] strong {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  color: #1b3357;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The host hides its close button on desktop and shows it in the phone sheet.
+   Keep that behaviour, just draw the classic square button. */
+:root [data-ws-part="voice.context-menu.header"] .member-menu-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #333333;
+}
+:root [data-ws-part="voice.context-menu.header"] .member-menu-close:hover { border-color: #9db8d8; background: #dbe7f7; }
+:root [data-ws-part="voice.context-menu.header"] .member-menu-close svg { width: 11px; height: 11px; }
+
+/* Volume: a classic sunken groove with a rectangular thumb. The host writes an
+   inline gradient on the range input, so the track must be overridden with
+   !important; the thumb pseudo-elements are ours. */
+:root [data-ws-part="voice.context-menu"] .menu-volume {
+  gap: 5px;
+  padding: 7px 8px 8px;
+  color: #333333;
+  font-size: 10px;
+}
+:root [data-ws-part="voice.context-menu"] .menu-volume > span { letter-spacing: .02em; }
+:root [data-ws-part="voice.context-menu"] .menu-volume input[type="range"] {
+  width: 100%;
+  height: 5px;
+  margin: 3px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px #9a9a9a, inset 0 1px 2px #0000001f;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+:root [data-ws-part="voice.context-menu"] .menu-volume input[type="range"]::-webkit-slider-thumb {
+  width: 11px;
+  height: 15px;
+  border: 1px solid #7f9db9;
+  border-radius: 0;
+  background: linear-gradient(180deg, #fdfdfd, #e2e2e2);
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+:root [data-ws-part="voice.context-menu"] .menu-volume input[type="range"]::-moz-range-thumb {
+  width: 11px;
+  height: 15px;
+  border: 1px solid #7f9db9;
+  border-radius: 0;
+  background: linear-gradient(180deg, #fdfdfd, #e2e2e2);
+  box-shadow: none;
+  cursor: pointer;
+}
+:root [data-ws-part="voice.context-menu"] .menu-volume input[type="range"]::-moz-range-track {
+  height: 5px;
+  border: 0;
+  background: transparent;
+}
+
+/* Action rows: flat classic menu items, blue selection on hover/focus. */
+:root [data-ws-part="voice.context-menu"] > button,
+:root [data-ws-part="voice.context-menu"] .member-menu-submenu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 22px;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #1a1a1a;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+:root [data-ws-part="voice.context-menu"] > button:hover,
+:root [data-ws-part="voice.context-menu"] > button:focus-visible,
+:root [data-ws-part="voice.context-menu"] .member-menu-submenu-trigger:hover,
+:root [data-ws-part="voice.context-menu"] .member-menu-submenu-trigger:focus-visible,
+:root [data-ws-part="voice.context-menu"] .member-menu-submenu-trigger[aria-expanded="true"] {
+  border-color: var(--skin-blue-deep);
+  background: var(--skin-blue);
+  color: #ffffff;
+}
+:root [data-ws-part="voice.context-menu"] > button svg,
+:root [data-ws-part="voice.context-menu"] .member-menu-submenu-trigger svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--skin-icon);
+}
+:root [data-ws-part="voice.context-menu"] > button:hover svg,
+:root [data-ws-part="voice.context-menu"] > button:focus-visible svg,
+:root [data-ws-part="voice.context-menu"] .member-menu-submenu-trigger:hover svg,
+:root [data-ws-part="voice.context-menu"] .member-menu-submenu-trigger:focus-visible svg,
+:root [data-ws-part="voice.context-menu"] .member-menu-submenu-trigger[aria-expanded="true"] svg { color: #ffffff; }
+:root [data-ws-part="voice.context-menu"] .member-menu-submenu { position: relative; }
+:root [data-ws-part="voice.context-menu"] .member-menu-submenu-arrow { margin-left: auto; }
+
+/* "Move to channel" submenu: same card, classic list. */
+:root [data-ws-part="voice.context-menu.move-submenu"] {
+  min-width: 190px;
+  gap: 0;
+  padding: 2px;
+  border: 1px solid #808080;
+  border-radius: 0;
+  background: #ffffff !important;
+  box-shadow: 2px 2px 4px #00000033;
+  font-size: 11px;
+}
+:root [data-ws-part="voice.context-menu.move-submenu"] button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 22px;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #1a1a1a;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+:root [data-ws-part="voice.context-menu.move-submenu"] button:hover:not(:disabled),
+:root [data-ws-part="voice.context-menu.move-submenu"] button:focus-visible:not(:disabled) {
+  border-color: var(--skin-blue-deep);
+  background: var(--skin-blue);
+  color: #ffffff;
+}
+:root [data-ws-part="voice.context-menu.move-submenu"] button:disabled { border-color: transparent; background: transparent; color: #8a8a8a; cursor: default; }
+:root [data-ws-part="voice.context-menu.move-submenu"] button svg { flex: none; width: 13px; height: 13px; color: var(--skin-icon); }
+:root [data-ws-part="voice.context-menu.move-submenu"] button:hover:not(:disabled) svg,
+:root [data-ws-part="voice.context-menu.move-submenu"] button:focus-visible:not(:disabled) svg { color: #ffffff; }
+:root [data-ws-part="voice.context-menu.move-submenu"] button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root [data-ws-part="voice.context-menu.move-submenu"] button small {
+  flex: none;
+  margin-left: auto;
+  color: #666666;
+  font-size: 10px;
+  white-space: nowrap;
+}
+:root [data-ws-part="voice.context-menu.move-submenu"] button:hover:not(:disabled) small { color: #dbe7f7; }
+:root [data-ws-part="voice.context-menu.move-submenu"] .member-submenu-empty { display: block; padding: 6px 8px; color: #777777; font-size: 10px; }
+
+/* Phone sheet backdrop: plain dim, no blur. */
+:root [data-ws-part="voice.context-menu-backdrop"] { background: #00000045; backdrop-filter: none; }
+
+/* Hover affordance on member rows so the right-click target reads as active. */
+:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"]:hover { background: var(--skin-blue-hover); }
+:root .ts-channel-tree [data-ws-part="voice.channel-tree.member"][data-dragging="true"]:hover { background: transparent; }
+
+@media (max-width: 740px) {
+  :root [data-ws-part="voice.context-menu"] {
+    min-width: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #808080 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 -2px 8px #00000033 !important;
+  }
+  :root [data-ws-part="voice.context-menu"] [data-ws-part="voice.context-menu.header"] { min-height: 44px; padding: 4px 6px 4px 12px; }
+  :root [data-ws-part="voice.context-menu.header"] strong { font-size: 13px; }
+  :root [data-ws-part="voice.context-menu.header"] .member-menu-close { width: 36px; height: 36px; min-height: 36px; }
+  :root [data-ws-part="voice.context-menu"] > button,
+  :root [data-ws-part="voice.context-menu"] .member-menu-submenu-trigger { min-height: 44px; padding: 8px 12px; font-size: 13px; }
+  :root [data-ws-part="voice.context-menu"] > button svg,
+  :root [data-ws-part="voice.context-menu"] .member-menu-submenu-trigger svg { width: 15px; height: 15px; }
+  :root [data-ws-part="voice.context-menu"] .menu-volume { padding: 8px 12px 10px; font-size: 12px; }
+  :root [data-ws-part="voice.context-menu"] .menu-volume input[type="range"] { height: 7px; }
+  :root [data-ws-part="voice.context-menu"] .menu-volume input[type="range"]::-webkit-slider-thumb { width: 15px; height: 21px; }
+  :root [data-ws-part="voice.context-menu"] .menu-volume input[type="range"]::-moz-range-thumb { width: 15px; height: 21px; }
+  :root [data-ws-part="voice.context-menu.move-submenu"] {
+    min-width: 0;
+    margin: 2px 0 0;
+    padding: 0 0 0 16px;
+    border: 0;
+    border-top: 1px solid #d0d0d0;
+    box-shadow: none;
+  }
+  :root [data-ws-part="voice.context-menu.move-submenu"] button { min-height: 40px; padding: 8px 6px; font-size: 12px; }
+  :root [data-ws-part="voice.context-menu-backdrop"] { background: #00000059; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root * { animation-duration: .01ms; transition-duration: .01ms; }
 }
